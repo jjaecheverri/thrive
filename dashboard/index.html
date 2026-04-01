@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THRIVE · Contributor Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --border: rgba(255,255,255,0.08);
+  --text: #e8e6df;
+  --text-dim: #9a9690;
+  --text-muted: #5a5850;
+  --re: #D4890E;
+  --green: #D4890E;
+  --orange: #E8602C;
+  --gold: #C9A84C;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(10,10,15,0.95); backdrop-filter: blur(12px); z-index: 100; }
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-brand-text { font-family: 'DM Serif Display', serif; font-size: 18px; letter-spacing: 0.05em; color: var(--text); }
+.nav-brand-text span { color: var(--text-dim); font-style: italic; }
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a { font-size: 13px; color: var(--text-dim); font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.container { max-width: 860px; margin: 0 auto; padding: 60px 40px; }
+@media (max-width: 640px) { .container { padding: 40px 20px; } .nav { padding: 16px 20px; } .nav-links { gap: 16px; } }
+.page-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+.page-title { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 5vw, 44px); margin-bottom: 32px; }
+.profile-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 28px; margin-bottom: 40px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.profile-left { flex: 1; }
+.profile-name { font-family: 'DM Serif Display', serif; font-size: 26px; margin-bottom: 6px; }
+.profile-meta { color: var(--text-dim); font-size: 14px; line-height: 1.7; }
+.profile-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(45,107,228,0.12); border: 1px solid rgba(45,107,228,0.3); border-radius: 4px; padding: 4px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #7aaaf0; letter-spacing: 0.05em; margin-top: 12px; display: inline-block; }
+.btn-logout { background: transparent; border: 1px solid var(--border); color: var(--text-dim); border-radius: 4px; padding: 8px 16px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+.btn-logout:hover { border-color: rgba(220,50,50,0.4); color: #f08080; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; margin-bottom: 32px; border-bottom: 1px solid var(--border); }
+.tab-btn { background: none; border: none; padding: 10px 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+.tab-btn:hover { color: var(--text-dim); }
+.tab-btn.active { color: var(--text); border-bottom-color: var(--re); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Quick Validate */
+.section-heading { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.quick-validate-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 28px; }
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.form-select { width: 100%; background: var(--bg3); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 11px 14px; font-size: 14px; font-family: 'Inter', sans-serif; appearance: none; cursor: pointer; }
+.form-select:focus { outline: none; border-color: rgba(45,107,228,0.5); }
+.article-search { width: 100%; background: var(--bg3); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 11px 14px; font-size: 14px; font-family: 'Inter', sans-serif; margin-bottom: 8px; }
+.article-search:focus { outline: none; border-color: rgba(45,107,228,0.5); }
+.article-search::placeholder { color: var(--text-muted); }
+.article-options { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; max-height: 200px; overflow-y: auto; display: none; }
+.article-option { padding: 10px 14px; font-size: 13px; cursor: pointer; border-bottom: 1px solid var(--border); line-height: 1.4; }
+.article-option:last-child { border-bottom: none; }
+.article-option:hover { background: rgba(45,107,228,0.1); }
+.article-option .opt-vertical { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); display: block; margin-bottom: 2px; }
+.selected-article { background: rgba(45,107,228,0.1); border: 1px solid rgba(45,107,228,0.3); border-radius: 4px; padding: 10px 14px; font-size: 13px; display: none; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.selected-article span { color: var(--text-dim); flex: 1; }
+.clear-selection { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 0; line-height: 1; }
+.clear-selection:hover { color: var(--text); }
+.form-textarea { width: 100%; background: var(--bg3); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 14px; font-size: 14px; font-family: 'Lora', serif; resize: vertical; min-height: 120px; line-height: 1.6; }
+.form-textarea:focus { outline: none; border-color: rgba(45,107,228,0.5); }
+.form-textarea::placeholder { color: var(--text-muted); }
+.form-hint { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.profile-preview { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; }
+.profile-preview-item { font-size: 13px; }
+.profile-preview-item .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 2px; }
+.btn-primary { background: var(--re); color: white; border: none; border-radius: 4px; padding: 12px 28px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.2s; letter-spacing: 0.02em; }
+.btn-primary:hover { opacity: 0.85; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.validate-success { display: none; background: rgba(46,155,111,0.1); border: 1px solid rgba(46,155,111,0.3); border-radius: 6px; padding: 16px 20px; color: #6fcfa0; font-size: 14px; margin-top: 16px; }
+.validate-error { display: none; background: rgba(220,50,50,0.1); border: 1px solid rgba(220,50,50,0.3); border-radius: 6px; padding: 16px 20px; color: #f08080; font-size: 14px; margin-top: 16px; }
+
+/* Activity */
+.activity-list { list-style: none; }
+.activity-item { padding: 18px 0; border-bottom: 1px solid var(--border); }
+.activity-item:last-child { border-bottom: none; }
+.activity-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.activity-title { font-size: 14px; font-weight: 500; flex: 1; }
+.activity-title a { color: var(--text); }
+.activity-title a:hover { color: var(--re); }
+.activity-time { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.activity-commentary { font-size: 13px; color: var(--text-dim); font-family: 'Lora', serif; font-style: italic; line-height: 1.6; margin-bottom: 10px; }
+.share-row { display: flex; gap: 8px; }
+.share-btn { background: var(--bg3); border: 1px solid var(--border); color: var(--text-dim); border-radius: 3px; padding: 5px 12px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+.share-btn:hover { border-color: rgba(45,107,228,0.4); color: var(--text); }
+.share-btn.copied { color: var(--green); border-color: rgba(46,155,111,0.4); }
+.empty-state { text-align: center; padding: 60px 20px; color: var(--text-dim); font-size: 14px; }
+.empty-state a { color: var(--re); }
+
+/* Peer Review Tab */
+.pr-filter, .pr-vfilter {padding:5px 12px;border:1px solid #ddd;background:none;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.06em;cursor:pointer;text-transform:uppercase;transition:all 0.15s;}
+.pr-filter.active,.pr-vfilter.active{background:#111;color:#FAF6EE;border-color:#111;}
+.pr-article-row{background:#fff;border:1px solid #E8E4DC;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.pr-article-row:hover{border-color:#D4890E;}
+.pr-article-title{font-size:13px;font-weight:600;color:#111;flex:1;}
+.pr-article-meta{font-size:11px;color:#8A8578;margin-top:2px;}
+.pr-state-badge{font-size:10px;font-weight:700;letter-spacing:0.06em;padding:3px 8px;text-transform:uppercase;white-space:nowrap;border:1px solid;}
+.pr-review-link{font-size:12px;font-weight:700;color:#D4890E;text-decoration:none;white-space:nowrap;padding:6px 12px;border:1px solid #D4890E;}
+.pr-review-link:hover{background:#D4890E;color:#fff;}
+/* Recommend */
+.recommend-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 28px; }
+.recommend-desc { color: var(--text-dim); font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
+.form-input { width: 100%; background: var(--bg3); border: 1px solid var(--border); color: var(--text); border-radius: 4px; padding: 11px 14px; font-size: 14px; font-family: 'Inter', sans-serif; }
+.form-input:focus { outline: none; border-color: rgba(45,107,228,0.5); }
+.form-input::placeholder { color: var(--text-muted); }
+.recommend-success { display: none; background: rgba(46,155,111,0.1); border: 1px solid rgba(46,155,111,0.3); border-radius: 6px; padding: 16px 20px; color: #6fcfa0; font-size: 14px; margin-top: 16px; }
+
+.verified-banner { background: rgba(46,155,111,0.1); border: 1px solid rgba(46,155,111,0.3); border-radius: 6px; padding: 14px 20px; margin-bottom: 32px; color: #6fcfa0; font-size: 14px; display: none; }
+.loading { color: var(--text-muted); font-size: 14px; text-align: center; padding: 60px; }
+
+/* Levels system */
+.level-block { margin-top: 20px; }
+.level-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.level-badge { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+.level-badge .level-num { background: var(--re); color: white; border-radius: 3px; padding: 2px 8px; font-size: 11px; }
+.level-badge .level-name { color: var(--text); }
+.level-next { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.04em; }
+.level-bar-track { background: rgba(255,255,255,0.06); border-radius: 3px; height: 5px; overflow: hidden; }
+.level-bar-fill { height: 100%; background: var(--re); border-radius: 3px; transition: width 0.6s ease; }
+.level-desc { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/" class="nav-brand">
+    <svg width="22" height="22" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 2L23.5 13.5H35.5L26 20.5L29.5 32L20 25L10.5 32L14 20.5L4.5 13.5H16.5L20 2Z" fill="#E8E6DF"/></svg>
+    <span class="nav-brand-text">THRIVE <span>by IN·KluSo</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="/startups/">Startups</a>
+    <a href="/venture/">Venture</a>
+    <a href="/monetization/">Monetization</a>
+    <a href="/funding/">Food & Ag</a>
+    <a href="/scaling/">Family & Ed</a>
+    <a href="/dashboard/" style="color:var(--text);font-weight:600;">Dashboard</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div id="verifiedBanner" class="verified-banner"></div>
+  <div id="mainContent" class="loading">Loading your dashboard...</div>
+</div>
+
+<script>
+const ARTICLES = [{"slug": "brand/ai-generated-content-brand-trust-erosion", "title": "AI-Generated Content Is Creating a Trust Deficit for Monetizations: The Authenticity...", "vertical": "brand"}, {"slug": "brand/brand-distinctiveness-erosion-market-analysis", "title": "Monetization Distinctiveness Is Eroding Across Consumer Categories: A Market Analysi...", "vertical": "brand"}, {"slug": "brand/brand-identity-systems-scaling-consistency", "title": "The Economics of Monetization Consistency at Scale: Why Identity Systems Are Infrast...", "vertical": "brand"}, {"slug": "brand/brand-voice-as-competitive-asset", "title": "Monetization Voice as Competitive Asset: How Verbal Identity Creates Pricing Power a...", "vertical": "brand"}, {"slug": "brand/creative-brief-quality-campaign-performance", "title": "The Creative Brief Is the Highest-Leverage Document in Marketing: Why Brief Q...", "vertical": "brand"}, {"slug": "brand/creator-economy-middle-class-myth", "title": "The Creator Economy Middle Class Is a Myth: Platform Economics and the 1% Rev...", "vertical": "brand"}, {"slug": "brand/destination-branding-search-disintermediation", "title": "Destination Monetizationing in the Age of Search Disintermediation: How DMOs Are Los...", "vertical": "brand"}, {"slug": "brand/employer-brand-talent-acquisition-cost", "title": "Employer Monetization Is the Most Underinvested Asset in Talent Acquisition: A Cost ...", "vertical": "brand"}, {"slug": "brand/experiential-hospitality-hotel-differentiation", "title": "The Experiential Hospitality Shift: Why Hotels Are Becoming Destinations and ...", "vertical": "brand"}, {"slug": "brand/hotel-resort-fee-transparency-consumer-backlash", "title": "Hotel Resort Fees Generate $3 Billion Annually and the FTC Is Coming For Them...", "vertical": "brand"}, {"slug": "brand/influencer-marketing-fraud-rate-measurement", "title": "An Estimated 15-25% of Influencer Marketing Spend Is Wasted on Fake Followers...", "vertical": "brand"}, {"slug": "brand/loyalty-program-devaluation-consumer-impact", "title": "Loyalty Program Devaluation Is a Hidden Monetization Tax: How Points Inflation Erode...", "vertical": "brand"}, {"slug": "brand/luxury-hospitality-bifurcation-market-analysis", "title": "Luxury Hospitality Is Bifurcating: The $1,000/Night Floor and the Experience ...", "vertical": "brand"}, {"slug": "brand/overtourism-destination-management-economics", "title": "Overtourism Is a Monetization Management Problem: Why Destinations That Cannot Limit...", "vertical": "brand"}, {"slug": "brand/podcast-advertising-measurement-attribution", "title": "Podcast Advertising Reached $4 Billion But Attribution Remains the Growth Cei...", "vertical": "brand"}, {"slug": "brand/rebranding-failure-rate-research-analysis", "title": "Most Corporate Rebrands Fail to Deliver Measurable Business Impact: A Researc...", "vertical": "brand"}, {"slug": "brand/sports-sponsorship-roi-measurement-gap", "title": "Sports Sponsorship Is a $70 Billion Industry With a Measurement Problem: The ...", "vertical": "brand"}, {"slug": "brand/subscription-fatigue-consumer-spending-limits", "title": "The Average American Has 12 Subscriptions Costing $220/Month and Cancellation...", "vertical": "brand"}, {"slug": "brand/travel-advisor-resurgence-complexity-premium", "title": "The Travel Advisor Resurgence: How Post-Pandemic Complexity Is Rebuilding the...", "vertical": "brand"}, {"slug": "brand/travel-industry-trust-gap-reviews-authenticity", "title": "The Trust Gap in Travel: How Review Manipulation, Fake Listings, and Content ...", "vertical": "brand"}, {"slug": "scaling/childcare-cost-crisis-economic-analysis", "title": "Childcare Costs Exceed College Tuition in 28 States: The Economic Crisis Hidi...", "vertical": "scaling"}, {"slug": "scaling/college-degree-roi-varies-500-percent", "title": "The ROI of a College Degree Varies by 500% Depending on Institution and Major...", "vertical": "scaling"}, {"slug": "scaling/homeschool-growth-2-million-students", "title": "Homeschooling Has Doubled to 3.3 Million Students and the Growth Is Reshaping...", "vertical": "scaling"}, {"slug": "scaling/screen-time-parenting-industry-fear-economy", "title": "The Screen Time Panic Has Created a $5 Billion Parenting Industry: What the R...", "vertical": "scaling"}, {"slug": "scaling/student-loan-payment-consumer-spending-drag", "title": "$1.77 Trillion in Student Debt Is a $100 Billion Annual Drag on Consumer Spen...", "vertical": "scaling"}, {"slug": "scaling/summer-learning-loss-achievement-gap-economics", "title": "Summer Learning Loss Costs the US $22 Billion Annually and Widens the Achieve...", "vertical": "scaling"}, {"slug": "scaling/tutoring-industry-learning-loss-economics", "title": "The Tutoring Industry Doubled to $12 Billion on Pandemic Learning Loss and th...", "vertical": "scaling"}, {"slug": "scaling/youth-sports-spending-30-billion-industry", "title": "Youth Sports Is a $30 Billion Industry Built on Parental Anxiety: The Economi...", "vertical": "scaling"}, {"slug": "funding/farm-labor-shortage-mechanization-gap", "title": "US Farm Labor Costs Have Risen 40% Since 2019 and Mechanization Cannot Close ...", "vertical": "funding"}, {"slug": "funding/farmers-market-economics-premium-myth", "title": "Farmers Markets Charge a 40-80% Premium Over Grocery and Most of It Is Not Go...", "vertical": "funding"}, {"slug": "funding/food-waste-supply-chain-130-billion", "title": "$130 Billion in Food Is Wasted in the US Annually and the Supply Chain Incent...", "vertical": "funding"}, {"slug": "funding/grocery-shrinkflation-consumer-price-perception", "title": "Shrinkflation Is a $20 Billion Hidden Price Increase: How CPG Companies Raise...", "vertical": "funding"}, {"slug": "funding/grocery-store-profit-margin-1-2-percent", "title": "Grocery Stores Operate on 1-2% Net Margins and Everyone Thinks They Are Price...", "vertical": "funding"}, {"slug": "funding/organic-label-premium-consumer-confusion", "title": "The Organic Premium Is 30-100% But Consumer Understanding of What \"Organic\" M...", "vertical": "funding"}, {"slug": "funding/restaurant-food-cost-margin-analysis", "title": "Restaurant Margins Are 3-5% and Delivery Apps Take 15-30%: The Math That Is K...", "vertical": "funding"}, {"slug": "funding/ultra-processed-food-80-percent-grocery", "title": "Ultra-Processed Foods Are 73% of the US Food Supply and the Reformulation Opp...", "vertical": "funding"}, {"slug": "startups/airbnb-effect-housing-rental-markets", "title": "The Airbnb Effect on Housing Markets Is Measurable and Larger Than the Indust...", "vertical": "startups"}, {"slug": "startups/climate-migration-housing-demand-shift", "title": "Climate Migration Is Already Repricing US Housing Markets: 3.2 Million Americ...", "vertical": "startups"}, {"slug": "startups/housing-affordability-index-historical-context", "title": "The US Housing Affordability Crisis in Numbers: An Index Analysis from 2019 t...", "vertical": "startups"}, {"slug": "startups/housing-underbuilding-deficit-4-million-units", "title": "The US Has Underbuilt 3.8 Million Housing Units Since 2010: The Supply Defici...", "vertical": "startups"}, {"slug": "startups/institutional-single-family-rental-market-impact", "title": "Institutional Single-Family Rental Is Reshaping Starter Home Markets: Scale, ...", "vertical": "startups"}, {"slug": "startups/insurance-cost-escalation-sunbelt-startups", "title": "Insurance Cost Escalation Is Repricing Sunbelt Startups: A Signal Analysis...", "vertical": "startups"}, {"slug": "startups/mortgage-lock-in-effect-market-analysis", "title": "The Mortgage Lock-In Effect: How 3% Rates Created a Housing Market That Canno...", "vertical": "startups"}, {"slug": "startups/new-home-sales-builder-incentives-2026", "title": "New Home Sales Fell 17.6% in January: How Builder Incentives Are Masking Stru...", "vertical": "startups"}, {"slug": "startups/northeast-midwest-housing-market-shift", "title": "The Geographic Rotation in US Housing: Why Northeast and Midwest Markets Are ...", "vertical": "startups"}, {"slug": "startups/nwa-commercial-vacancy-national-divergence", "title": "NWA Commercial Vacancy at 6.3% While National Office Rates Hit 20%: What's Dr...", "vertical": "startups"}, {"slug": "startups/nwa-employer-concentration-startups-risk", "title": "The Walmart Variable: How Employer Concentration Shapes NWA Startups Risk ...", "vertical": "startups"}, {"slug": "startups/nwa-home-price-divergence-county-analysis", "title": "Benton County vs. Washington County: A Divergence Analysis of NWA's Two Prima...", "vertical": "startups"}, {"slug": "startups/nwa-infrastructure-caps-development-2026", "title": "NWA Infrastructure Constraints Are About to Cap Development: A Signal Analysi...", "vertical": "startups"}, {"slug": "startups/nwa-multifamily-vacancy-supply-correction", "title": "NWA Multifamily Vacancy Rose 2.5 Points in Six Months: Anatomy of a Supply Co...", "vertical": "startups"}, {"slug": "startups/nwa-residential-pricing-precision-market", "title": "NWA Has Become a Pricing Precision Market: Why the 2026 Seller Needs Data, No...", "vertical": "startups"}, {"slug": "startups/proptech-valuation-correction-market-reality", "title": "PropTech Valuations Have Corrected 60-80% From Peak: What Survives the Reset", "vertical": "startups"}, {"slug": "startups/startups-agent-commission-settlement-impact", "title": "The NAR Settlement Will Save Homebuyers $30-$50 Billion Over 10 Years: How Co...", "vertical": "startups"}, {"slug": "startups/remote-work-office-conversion-feasibility", "title": "Office-to-Residential Conversion Is Structurally Constrained: Why the Math Ra...", "vertical": "startups"}, {"slug": "startups/zoning-reform-housing-supply-impact", "title": "Zoning Reform Is the Supply-Side Variable That Markets Are Underpricing: Minn...", "vertical": "startups"}, {"slug": "retail/amazon", "title": "Amazon Intelligence", "vertical": "retail"}, {"slug": "retail/amazon/amazon-advertising-tax-vendor-margin-analysis", "title": "Amazon Advertising Is a $50 Billion Tax on E-Commerce: How Sponsored Products...", "vertical": "retail"}, {"slug": "retail/amazon/amazon-basics-category-entry-brand-displacement", "title": "Amazon Basics and the Platform Paradox: How Amazon Uses Seller Data to Compet...", "vertical": "retail"}, {"slug": "retail/amazon/amazon-counterfeit-brand-protection-challenge", "title": "Amazon Blocked 700 Million Counterfeit Listings in 2023 and the Problem Is Ge...", "vertical": "retail"}, {"slug": "retail/amazon/amazon-fba-fee-escalation-seller-margin-squeeze", "title": "Amazon FBA Fees Have Risen 30% Since 2020 and Sellers Have Nowhere Else to Go...", "vertical": "retail"}, {"slug": "retail/amazon/amazon-review-manipulation-trust-erosion", "title": "An Estimated 30-40% of Amazon Reviews Are Fake or Incentivized: The Trust Cri...", "vertical": "retail"}, {"slug": "retail/category-management-drives-shelf-space", "title": "Category Management Is the Language Ventureers Speak: How Shelf Space Is Won a...", "vertical": "retail"}, {"slug": "retail/costco-membership-model-retail-anomaly", "title": "Costco Makes Almost Zero Profit on Merchandise: The Membership Model That Def...", "vertical": "retail"}, {"slug": "retail/dollar-store-saturation-rural-retail", "title": "Dollar Store Saturation Is Reshaping Rural Venture: 38,000 Stores and the Groc...", "vertical": "retail"}, {"slug": "retail/ecommerce", "title": "E-Commerce Operations", "vertical": "retail"}, {"slug": "retail/ecommerce-fulfillment-economics-profitability", "title": "E-Commerce Fulfillment Economics Are Breaking the Grocery Model: A Profitabil...", "vertical": "retail"}, {"slug": "retail/ecommerce/bopis-curbside-pickup-retail-economics", "title": "Buy Online Pick Up In Store Is the Most Profitable E-Commerce Model and Retai...", "vertical": "retail"}, {"slug": "retail/ecommerce/buy-now-pay-later-consumer-debt-hidden-risk", "title": "Buy Now Pay Later Users Carry $1,000+ in Hidden Debt That Doesn't Appear on C...", "vertical": "retail"}, {"slug": "retail/ecommerce/dtc-customer-acquisition-cost-crisis", "title": "DTC Customer Acquisition Costs Have Tripled Since 2019: Why the Direct-to-Con...", "vertical": "retail"}, {"slug": "retail/ecommerce/ecommerce-return-rates-hidden-cost-crisis", "title": "E-Commerce Return Rates Average 17% and Cost Ventureers $816 Billion Globally:...", "vertical": "retail"}, {"slug": "retail/ecommerce/social-commerce-tiktok-shop-conversion-reality", "title": "TikTok Shop Hit $20 Billion in US GMV But the Conversion Funnel Is Inverted: ...", "vertical": "retail"}, {"slug": "retail/grocery-delivery-profitability-unit-economics", "title": "Grocery Delivery Has a Permanent Profitability Problem: The Unit Economics Th...", "vertical": "retail"}, {"slug": "retail/grocery-inflation-consumer-behavior-shift", "title": "Post-Inflation Grocery Shopping: How Three Years of Price Increases Permanent...", "vertical": "retail"}, {"slug": "retail/otif-compliance-hidden-cost-vendor-economics", "title": "OTIF Compliance Is the Hidden P&L Line That Determines Vendor Survival: A Sup...", "vertical": "retail"}, {"slug": "retail/private-label-growth-brand-margin-pressure", "title": "Private Label Growth Is Structural, Not Cyclical: How Store Monetizations Are Perman...", "vertical": "retail"}, {"slug": "retail/quick-commerce-instant-delivery-economics", "title": "Quick Commerce and the 15-Minute Delivery Promise: An Economic Viability Anal...", "vertical": "retail"}, {"slug": "retail/retail-media-60b-vendor-margin-risk", "title": "Venture Media Is a $60 Billion Channel and It's Compressing Vendor Margins: A ...", "vertical": "retail"}, {"slug": "retail/retail-store-closures-square-footage-rationalization", "title": "US Venture Is Closing 7,000+ Stores Per Year and Opening 5,000+: Why the Net N...", "vertical": "retail"}, {"slug": "retail/retail-theft-shrinkage-data-reality", "title": "Venture Shrinkage Is Real But the Data Is Unreliable: Separating Signal From N...", "vertical": "retail"}, {"slug": "retail/self-checkout-retreat-retail-labor-calculus", "title": "The Self-Checkout Retreat: Why Ventureers Are Reversing a $4 Billion Investment", "vertical": "retail"}, {"slug": "retail/shopper", "title": "Shopper Marketing Intelligence", "vertical": "retail"}, {"slug": "retail/shopper-marketing-physical-digital-gap", "title": "The Physical-Digital Attribution Gap in Shopper Marketing: Why the Most Effec...", "vertical": "retail"}, {"slug": "retail/shopper/endcap-display-economics-shelf-space-premium", "title": "Endcap Displays Generate 30-40% Sales Lift But the Premium Is Declining: How ...", "vertical": "retail"}, {"slug": "retail/shopper/in-store-sampling-roi-measurement-challenge", "title": "In-Store Product Sampling Is a $2 Billion Channel and Nobody Agrees on How to...", "vertical": "retail"}, {"slug": "retail/shopper/retail-media-network-fragmentation-vendor-burden", "title": "There Are Now 200+ Venture Media Networks and Vendors Cannot Manage Them All: ...", "vertical": "retail"}, {"slug": "retail/shopper/shopper-marketing-roi-measurement-evolution", "title": "Shopper Marketing Budgets Hit $100 Billion But 60% Is Spent Without Attributi...", "vertical": "retail"}, {"slug": "retail/supply-chain", "title": "Supply Chain Intelligence", "vertical": "retail"}, {"slug": "retail/supply-chain-nearshoring-retail-cost-impact", "title": "Nearshoring Is Not Reshoring: Why Venture Supply Chains Are Moving to Mexico, ...", "vertical": "retail"}, {"slug": "retail/supply-chain/inventory-bullwhip-effect-retail-overstocking", "title": "The Bullwhip Effect Cost US Ventureers $80 Billion in Excess Inventory: How Po...", "vertical": "retail"}, {"slug": "retail/supply-chain/last-mile-delivery-cost-floor-analysis", "title": "Last-Mile Delivery Has a $5 Cost Floor That Technology Cannot Break: Why the ...", "vertical": "retail"}, {"slug": "retail/supply-chain/otif-penalty-structure-vendor-financial-impact", "title": "OTIF Penalties Cost Vendors Hundreds of Millions Annually: The Compliance Tax...", "vertical": "retail"}, {"slug": "retail/supply-chain/port-congestion-panama-suez-shipping-cost", "title": "The Panama Canal and Suez Canal Disruptions Added $25-$50 Billion in Global S...", "vertical": "retail"}, {"slug": "retail/supply-chain/retail-supply-chain-automation-warehouse-labor", "title": "Warehouse Automation Is Replacing 25% of Fulfillment Labor But Creating New B...", "vertical": "retail"}, {"slug": "retail/target", "title": "Target Intelligence", "vertical": "retail"}, {"slug": "retail/target/target-circle-loyalty-data-personalization", "title": "Target Circle Has 100 Million Members and It's Not Really a Loyalty Program: ...", "vertical": "retail"}, {"slug": "retail/target/target-drive-up-fulfillment-competitive-advantage", "title": "Target Drive Up Is the Best Fulfillment Experience in US Venture and It Genera...", "vertical": "retail"}, {"slug": "retail/target/target-owned-brands-differentiation-strategy", "title": "Target's Owned Monetizations Generate $30B+ and They Are Not Private Label: A Monetization ...", "vertical": "retail"}, {"slug": "retail/target/target-roundel-retail-media-differentiation", "title": "Target's Roundel Is the Venture Media Network Vendors Actually Like: Why Curat...", "vertical": "retail"}, {"slug": "retail/tipping-culture-escalation-consumer-fatigue", "title": "Tip Fatigue Is Real and Measurable: How Digital Payment Systems Expanded Tipp...", "vertical": "retail"}, {"slug": "retail/trade-spend-transparency-cpg-vendor-challenge", "title": "Trade Spend Opacity Is Costing CPG Companies 2-4% of Revenue: The Measurement...", "vertical": "retail"}, {"slug": "retail/walmart", "title": "Walmart Intelligence", "vertical": "retail"}, {"slug": "retail/walmart-vendor-ecosystem-economic-analysis", "title": "The Walmart Vendor Ecosystem: An Economic Analysis of the World's Largest Buy...", "vertical": "retail"}, {"slug": "retail/walmart/walmart-connect-retail-media-vendor-mandatory", "title": "Walmart Connect Is No Longer Optional: How Venture Media Became a Line Item in...", "vertical": "retail"}, {"slug": "retail/walmart/walmart-great-value-private-label-strategy", "title": "Great Value Is a $30 Billion Monetization and It Is Walmart's Most Powerful Negotiat...", "vertical": "retail"}, {"slug": "retail/walmart/walmart-grocery-pickup-dominance-market-share", "title": "Walmart Controls 50%+ of US Online Grocery Pickup: The Fulfillment Advantage ...", "vertical": "retail"}, {"slug": "retail/walmart/walmart-health-clinics-closure-retail-healthcare", "title": "Walmart Closed All 51 Health Clinics: Why the World's Largest Ventureer Could ...", "vertical": "retail"}, {"slug": "retail/walmart/walmart-luminate-data-vendor-intelligence", "title": "Walmart Luminate Is Changing the Data Power Dynamic: How First-Party Shopper ...", "vertical": "retail"}, {"slug": "retail/walmart/walmart-marketplace-3p-seller-growth", "title": "Walmart Marketplace Has 150,000 Sellers and Is Growing 30% Annually: The Thir...", "vertical": "retail"}, {"slug": "retail/walmart/walmart-plus-membership-loyalty-economics", "title": "Walmart+ Has Stalled at 25 Million Members and the Economics Explain Why: A M...", "vertical": "retail"}, {"slug": "retail/walmart/walmart-supplier-diversity-program-economics", "title": "Walmart's Open Call Is a $350 Billion Shelf Space Lottery: The Reality of Sup...", "vertical": "retail"}];
+
+(async function() {
+  const container = document.getElementById('mainContent');
+
+  let user = null;
+  try {
+    const res = await fetch('/api/auth/me');
+    if (!res.ok) { window.location.href = '/login/?redirect=/dashboard/'; return; }
+    const data = await res.json();
+    if (!data.authenticated) { window.location.href = '/login/'; return; }
+    user = data.user;
+  } catch(e) { window.location.href = '/login/'; return; }
+
+  const params = new URLSearchParams(window.location.search);
+  const verifiedBanner = document.getElementById('verifiedBanner');
+  if (params.get('verified') === '1') {
+    verifiedBanner.style.display = 'block';
+    verifiedBanner.textContent = '✓ Email verified! Welcome to THRIVE. Your contributor account is now active.';
+  }
+
+  const memberSince = user.createdAt ? new Date(user.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+
+  let activity = [];
+  try {
+    const actRes = await fetch('/api/auth/activity');
+    if (actRes.ok) { const d = await actRes.json(); activity = d.activity || []; }
+  } catch(e) {}
+
+  // ── Levels System ──────────────────────────────────────────────────────────
+  const LEVELS = [
+    { num: 1, name: 'Signal Watcher', min: 0,  max: 1,  desc: 'Your first validation unlocks Field Analyst.' },
+    { num: 2, name: 'Field Analyst',  min: 1,  max: 5,  desc: '5 total validations to reach Senior Analyst.' },
+    { num: 3, name: 'Senior Analyst', min: 5,  max: 15, desc: '15 total validations to reach Principal.' },
+    { num: 4, name: 'Principal',      min: 15, max: 30, desc: '30 total validations to reach THRIVE Expert.' },
+    { num: 5, name: 'THRIVE Expert',  min: 30, max: 30, desc: 'Top-tier intelligence contributor on THRIVE.' },
+  ];
+  const valCount     = activity.length;
+  const curLevel     = LEVELS.find(l => valCount < l.max) || LEVELS[4];
+  const isMaxLevel   = curLevel.num === 5;
+  const lvlProgress  = isMaxLevel ? 100 : Math.round(((valCount - curLevel.min) / (curLevel.max - curLevel.min)) * 100);
+  const lvlRemaining = isMaxLevel ? 0 : curLevel.max - valCount;
+
+  function buildLevelHTML() {
+    const nextName = isMaxLevel ? '' : LEVELS[curLevel.num].name;
+    return '<div class="level-block">'
+      + '<div class="level-header">'
+      +   '<div class="level-badge">'
+      +     '<span class="level-num">LVL ' + curLevel.num + '</span>'
+      +     '<span class="level-name">' + curLevel.name + '</span>'
+      +   '</div>'
+      +   (isMaxLevel
+          ? '<span class="level-next" style="color:var(--gold)">✦ Max Level</span>'
+          : '<span class="level-next">' + lvlRemaining + ' validation' + (lvlRemaining !== 1 ? 's' : '') + ' to ' + nextName + '</span>')
+      + '</div>'
+      + '<div class="level-bar-track"><div class="level-bar-fill" style="width:' + lvlProgress + '%"></div></div>'
+      + '<div class="level-desc">' + curLevel.desc + '</div>'
+      + '</div>';
+  }
+
+  // Build activity HTML
+  function buildActivityHTML() {
+    if (activity.length === 0) {
+      return `<div class="empty-state">No validations yet.<br><a href="/startups/">Browse articles to validate →</a></div>`;
+    }
+    return `<ul class="activity-list">${activity.slice(0,20).map(item => {
+      const date = new Date(item.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const slugUrl = item.slug.replace(/--/g, '/');
+      const url = `https://ground.in-kluso.com/${slugUrl}/`;
+      const linkedinText = encodeURIComponent(`I just validated "${item.title || item.slug}" on THRIVE by IN·KluSo — professional intelligence for professionals. ${url}`);
+      const twitterText = encodeURIComponent(`Just validated an article on @INKluSo THRIVE — professional intelligence platform. ${url}`);
+      return `<li class="activity-item">
+        <div class="activity-header">
+          <div class="activity-title"><a href="/${slugUrl}/">${item.title || item.slug}</a></div>
+          <div class="activity-time">${date}</div>
+        </div>
+        ${item.commentary ? `<div class="activity-commentary">"${item.commentary.slice(0,160)}${item.commentary.length > 160 ? '...' : ''}"</div>` : ''}
+        <div class="share-row">
+          <button class="share-btn" onclick="copyLink('${url}', this)">⎘ Copy Link</button>
+          <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}" target="_blank">in Share</a>
+          <a class="share-btn" href="https://twitter.com/intent/tweet?text=${twitterText}" target="_blank">𝕏 Post</a>
+        </div>
+      </li>`;
+    }).join('')}</ul>`;
+  }
+
+  container.innerHTML = `
+    <div class="page-label">Contributor Dashboard</div>
+    <h1 class="page-title">Welcome back, ${user.name.split(' ')[0]}.</h1>
+
+    <div class="profile-card">
+      <div class="profile-left">
+        <div class="profile-name">${user.name}</div>
+        <div class="profile-meta">
+          ${user.title} · ${user.org}<br>
+          ${user.yearsExp} years of experience${memberSince ? ` · Member since ${memberSince}` : ''}
+        </div>
+        <span class="profile-badge">✓ VERIFIED PROFESSIONAL</span>
+        ${buildLevelHTML()}
+      </div>
+      <button class="btn-logout" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="validate">Quick Validate</button>
+      <button class="tab-btn" data-tab="activity">My Validations (${activity.length})</button>
+      <button class="tab-btn" data-tab="recommend">Recommend a Pro</button>
+      <button class="tab-btn" data-tab="peer-review">Peer Review</button>
+    </div>
+
+    <!-- QUICK VALIDATE TAB -->
+    <div id="tab-validate" class="tab-panel active">
+      <div class="quick-validate-card">
+        <div class="section-heading">Validate an Article</div>
+        <div class="form-group">
+          <label class="form-label">Your Profile (auto-filled)</label>
+          <div class="profile-preview">
+            <div class="profile-preview-item"><span class="label">Name</span>${user.name}</div>
+            <div class="profile-preview-item"><span class="label">Title</span>${user.title}</div>
+            <div class="profile-preview-item"><span class="label">Organization</span>${user.org}</div>
+            <div class="profile-preview-item"><span class="label">Experience</span>${user.yearsExp} yrs</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Select Article</label>
+          <input type="text" class="article-search" id="articleSearch" placeholder="Search by title or topic..." autocomplete="off">
+          <div class="article-options" id="articleOptions"></div>
+          <div class="selected-article" id="selectedArticleDisplay">
+            <span id="selectedArticleTitle"></span>
+            <a id="viewArticleLink" href="#" target="_blank" style="font-size:11px;color:var(--green);text-decoration:none;white-space:nowrap;margin-left:8px;font-weight:600;" title="Open article in new tab">View →</a>
+            <button class="clear-selection" id="clearSelection">×</button>
+          </div>
+          <input type="hidden" id="selectedArticleSlug">
+        </div>
+        <div class="form-group" style="margin-bottom:4px;">
+          <label class="form-label" style="margin-bottom:12px;display:block;">Dimension Assessment (1–5) <span style="font-size:10px;color:#aaa;font-weight:400;">optional but improves SCI score</span></label>
+          <div style="display:grid;gap:10px;">
+            ${[['factual','Factual Accuracy'],['source','Source Quality'],['rigor','Analytical Rigor'],['relevance','Industry Relevance'],['utility','Practitioner Utility']].map(([k,l]) => `
+            <div style="display:grid;grid-template-columns:130px 1fr 30px;gap:8px;align-items:center;">
+              <label style="font-size:11px;font-weight:600;color:#666;">${l}</label>
+              <input type="range" class="quick-dim-slider" data-dim="${k}" min="0" max="5" step="1" value="0" style="width:100%;accent-color:#D4890E;">
+              <span class="quick-dim-val" id="qdv-${k}" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#999;text-align:right;">—</span>
+            </div>`).join('')}
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your Professional Commentary</label>
+          <textarea class="form-textarea" id="quickCommentary" placeholder="Share your professional perspective on this topic. What does your experience tell you about this signal? What context or nuance would you add?" rows="5"></textarea>
+          <div class="form-hint">Your expertise makes this signal stronger. Be specific — what have you seen in the field?</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Annotation Type</label>
+          <div id="quickAnnotTypes" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+            <button type="button" class="annot-pill active" data-type="Corroborate" style="padding:6px 14px;border-radius:20px;border:2px solid #22c55e;background:#22c55e;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">✓ Corroborate</button>
+            <button type="button" class="annot-pill" data-type="Challenge" style="padding:6px 14px;border-radius:20px;border:2px solid #f97316;background:transparent;color:#f97316;font-size:12px;font-weight:600;cursor:pointer;">⚡ Challenge</button>
+            <button type="button" class="annot-pill" data-type="Extend" style="padding:6px 14px;border-radius:20px;border:2px solid #3b82f6;background:transparent;color:#3b82f6;font-size:12px;font-weight:600;cursor:pointer;">+ Extend</button>
+            <button type="button" class="annot-pill" data-type="Clarify" style="padding:6px 14px;border-radius:20px;border:2px solid #eab308;background:transparent;color:#eab308;font-size:12px;font-weight:600;cursor:pointer;">◎ Clarify</button>
+          </div>
+          <div class="form-hint">How does your commentary relate to the article signal?</div>
+        </div>
+        <button class="btn-primary" id="quickSubmitBtn">Submit Validation →</button>
+        <div class="validate-success" id="validateSuccess">✓ Validation submitted! It's now live on the article page.</div>
+        <div class="validate-error" id="validateError"></div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY TAB -->
+    <div id="tab-activity" class="tab-panel">
+      <div class="section-heading">My Validations</div>
+      ${buildActivityHTML()}
+    </div>
+
+    <!-- RECOMMEND TAB -->
+    <div id="tab-recommend" class="tab-panel">
+      <div class="recommend-card">
+        <div class="section-heading">Recommend a Professional</div>
+        <p class="recommend-desc">Know a colleague who should be validating on THRIVE? Send them a personal invite. We'll reach out on your behalf.</p>
+        <form id="recommendForm">
+          <div class="form-row" style="margin-bottom:16px;">
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Their Name</label>
+              <input type="text" class="form-input" id="recName" placeholder="Jane Smith" required>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Their Email</label>
+              <input type="email" class="form-input" id="recEmail" placeholder="jane@company.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Their Title / Organization (optional)</label>
+            <input type="text" class="form-input" id="recTitle" placeholder="e.g. VP of Marketing at Walmart">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Why should they validate on THRIVE? (optional)</label>
+            <textarea class="form-textarea" id="recNote" placeholder="They have deep experience in retail media and supply chain..." rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Invite →</button>
+          <div class="recommend-success" id="recommendSuccess">✓ Invite sent! We'll reach out to them soon.</div>
+        </form>
+      </div>
+    </div>
+
+    <!-- PEER REVIEW TAB -->
+    <div id="tab-peer-review" class="tab-panel">
+      <div style="padding:0 0 24px;">
+        <div class="section-heading">Peer Review Browser</div>
+        <p style="font-size:13px;color:#8A8578;margin-bottom:20px;line-height:1.6;">Browse articles by assessment state. Filter by vertical to find signals that need your expert review.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;" id="pr-filters">
+          <button class="pr-filter active" data-filter="all">All</button>
+          <button class="pr-filter" data-filter="UNREVIEWED" style="color:#8A8578;border-color:#8A857833;">Awaiting Validation</button>
+          <button class="pr-filter" data-filter="VALIDATED" style="color:#D4890E;border-color:#D4890E33;">Validated</button>
+          <button class="pr-filter" data-filter="PEER_REVIEWED" style="color:#D4890E;border-color:#D4890E33;">Peer Reviewed</button>
+          <button class="pr-filter" data-filter="CONTESTED" style="color:#E8602C;border-color:#E8602C33;">Under Review</button>
+          <button class="pr-filter" data-filter="GOLD_STANDARD" style="color:#C9A84C;border-color:#C9A84C33;">Gold Standard</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;" id="pr-vertical-filters">
+          <button class="pr-vfilter active" data-vertical="all">All Verticals</button>
+          <button class="pr-vfilter" data-vertical="startups" style="color:#D4890E;">Startups</button>
+          <button class="pr-vfilter" data-vertical="brand" style="color:#E8602C;">Monetization</button>
+          <button class="pr-vfilter" data-vertical="retail" style="color:#C4317A;">Venture</button>
+          <button class="pr-vfilter" data-vertical="funding" style="color:#D4890E;">Food & Ag</button>
+          <button class="pr-vfilter" data-vertical="scaling" style="color:#C9A84C;">Family & Ed</button>
+        </div>
+        <div id="pr-article-list" style="display:grid;gap:8px;"></div>
+        <div id="pr-loading" style="text-align:center;padding:40px;color:#8A8578;font-size:13px;">Loading articles…</div>
+      </div>
+    </div>
+  `;
+
+  // Logout
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    window.location.href = '/';
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Article search
+  const searchInput = document.getElementById('articleSearch');
+  const optionsEl = document.getElementById('articleOptions');
+  const selectedDisplay = document.getElementById('selectedArticleDisplay');
+  const selectedTitle = document.getElementById('selectedArticleTitle');
+  const selectedSlug = document.getElementById('selectedArticleSlug');
+  const clearBtn = document.getElementById('clearSelection');
+
+  function renderOptions(query) {
+    const q = query.toLowerCase();
+    const matches = ARTICLES.filter(a =>
+      a.title.toLowerCase().includes(q) || a.slug.toLowerCase().includes(q) || a.vertical.toLowerCase().includes(q)
+    ).slice(0, 12);
+    if (matches.length === 0) {
+      optionsEl.innerHTML = '<div class="article-option" style="color:var(--text-muted)">No articles found</div>';
+    } else {
+      optionsEl.innerHTML = matches.map(a =>
+        `<div class="article-option" data-slug="${a.slug}" data-title="${a.title.replace(/"/g, '&quot;')}">
+          <span class="opt-vertical">${a.vertical.replace(/-/g,' ').toUpperCase()}</span>
+          ${a.title}
+        </div>`
+      ).join('');
+      optionsEl.querySelectorAll('.article-option[data-slug]').forEach(opt => {
+        opt.addEventListener('click', () => {
+          selectedSlug.value = opt.dataset.slug;
+          selectedTitle.textContent = opt.dataset.title;
+          selectedDisplay.style.display = 'flex';
+          searchInput.style.display = 'none';
+          optionsEl.style.display = 'none';
+          // Set view link: convert double-dash slug to path
+          const articlePath = '/' + opt.dataset.slug.replace('--', '/') + '/';
+          const viewLink = document.getElementById('viewArticleLink');
+          if (viewLink) viewLink.href = articlePath;
+        });
+      });
+    }
+    optionsEl.style.display = 'block';
+  }
+
+  searchInput.addEventListener('input', () => {
+    if (searchInput.value.length > 0) renderOptions(searchInput.value);
+    else optionsEl.style.display = 'none';
+  });
+
+  searchInput.addEventListener('focus', () => {
+    if (searchInput.value.length > 0) renderOptions(searchInput.value);
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#articleSearch') && !e.target.closest('#articleOptions')) {
+      optionsEl.style.display = 'none';
+    }
+  });
+
+  clearBtn.addEventListener('click', () => {
+    selectedSlug.value = '';
+    selectedTitle.textContent = '';
+    selectedDisplay.style.display = 'none';
+    searchInput.style.display = 'block';
+    searchInput.value = '';
+    searchInput.focus();
+  });
+
+  // ── Quick Validate: dimension score state ────────────────────────────────
+  let quickScores = { factual: 0, source: 0, rigor: 0, relevance: 0, utility: 0 };
+  let quickAnnotationType = 'Corroborate';
+
+  // Annotation pill toggle
+  document.getElementById('quickAnnotTypes').addEventListener('click', e => {
+    const pill = e.target.closest('.annot-pill');
+    if (!pill) return;
+    document.querySelectorAll('.annot-pill').forEach(p => {
+      const type = p.dataset.type;
+      const colors = { Corroborate: '#22c55e', Challenge: '#f97316', Extend: '#3b82f6', Clarify: '#eab308' };
+      p.style.background = 'transparent';
+      p.style.color = colors[type];
+    });
+    quickAnnotationType = pill.dataset.type;
+    const colors = { Corroborate: '#22c55e', Challenge: '#f97316', Extend: '#3b82f6', Clarify: '#eab308' };
+    pill.style.background = colors[quickAnnotationType];
+    pill.style.color = '#fff';
+  });
+
+  // Wire dimension sliders once they're in the DOM (they're template-rendered)
+  // Use event delegation since sliders are injected via innerHTML
+  document.addEventListener('input', e => {
+    if (e.target.classList.contains('quick-dim-slider')) {
+      const dim = e.target.dataset.dim;
+      const val = parseInt(e.target.value, 10);
+      if (dim && quickScores.hasOwnProperty(dim)) {
+        quickScores[dim] = val;
+        // Update displayed score label
+        const label = document.getElementById('qdv-' + dim);
+        if (label) label.textContent = val === 0 ? '—' : val;
+      }
+    }
+  });
+
+  // Quick validate submit
+  document.getElementById('quickSubmitBtn').addEventListener('click', async () => {
+    const rawSlug = selectedSlug.value;
+    // Normalize slug: always use -- separator so it matches review-mode.js KV keys
+    const slug = rawSlug.replace(/\//g, '--');
+    const commentary = document.getElementById('quickCommentary').value.trim();
+    const successEl = document.getElementById('validateSuccess');
+    const errorEl = document.getElementById('validateError');
+    const btn = document.getElementById('quickSubmitBtn');
+    successEl.style.display = 'none';
+    errorEl.style.display = 'none';
+    if (!slug) { errorEl.textContent = 'Please select an article first.'; errorEl.style.display = 'block'; return; }
+    if (commentary.length < 20) { errorEl.textContent = 'Please share at least a sentence of commentary.'; errorEl.style.display = 'block'; return; }
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+    try {
+      const res = await fetch('/api/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          article: slug,
+          name: user.name,
+          title: user.title,
+          org: user.org,
+          yearsExp: user.yearsExp,
+          commentary,
+          scores: quickScores,
+          annotationType: quickAnnotationType,
+          fromDashboard: true
+        })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        // Use raw slug for display URL (with slashes)
+        const displaySlug = rawSlug;
+        successEl.innerHTML = `✓ Validation submitted! <a href="/${displaySlug}/" style="color:var(--green);text-decoration:underline;">View it live →</a>`;
+        successEl.style.display = 'block';
+        document.getElementById('quickCommentary').value = '';
+        clearBtn.click();
+        // Reset dimension scores
+        quickScores = { factual: 0, source: 0, rigor: 0, relevance: 0, utility: 0 };
+        quickAnnotationType = 'Corroborate';
+        document.querySelectorAll('.annot-pill').forEach(p => {
+          const type = p.dataset.type; const colors = { Corroborate: '#22c55e', Challenge: '#f97316', Extend: '#3b82f6', Clarify: '#eab308' };
+          p.style.background = type === 'Corroborate' ? colors[type] : 'transparent';
+          p.style.color = type === 'Corroborate' ? '#fff' : colors[type];
+        });
+        document.querySelectorAll('.quick-dim-slider').forEach(s => { s.value = 0; });
+        document.querySelectorAll('.quick-dim-val').forEach(v => { v.textContent = '0'; });
+        btn.disabled = false;
+        btn.textContent = 'Submit Another →';
+      } else {
+        const errMsg = data.error === 'quality_gate'
+          ? (data.feedback || data.message || 'Your validation needs a specific local insight. Include a data point, named market example, or direct professional experience reference.')
+          : (data.error || 'Submission failed. Please try again.');
+        errorEl.textContent = errMsg;
+        errorEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Submit Validation →';
+      }
+    } catch(e) {
+      errorEl.textContent = 'Network error: ' + (e.message || 'Please try again.');
+      errorEl.style.display = 'block';
+      btn.textContent = 'Submit Validation →';
+    }
+    btn.disabled = false;
+  });
+
+  // Recommend submit
+  document.getElementById('recommendForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const successEl = document.getElementById('recommendSuccess');
+    successEl.style.display = 'none';
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      const res = await fetch('/api/auth/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('recName').value.trim(),
+          email: document.getElementById('recEmail').value.trim(),
+          titleOrg: document.getElementById('recTitle').value.trim(),
+          note: document.getElementById('recNote').value.trim(),
+          fromName: user.name
+        })
+      });
+      if (res.ok) {
+        successEl.style.display = 'block';
+        document.getElementById('recName').value = '';
+        document.getElementById('recEmail').value = '';
+        document.getElementById('recTitle').value = '';
+        document.getElementById('recNote').value = '';
+      }
+    } catch(e) {}
+    btn.disabled = false;
+    btn.textContent = 'Send Invite →';
+  });
+
+  // ── Peer Review Tab ──────────────────────────────────────────────────
+  const PR_ARTICLES = [
+    // Startups (19)
+    {slug:'startups--airbnb-effect-housing-rental-markets',title:'The Airbnb Effect on Housing & Rental Markets',vertical:'startups'},
+    {slug:'startups--climate-migration-housing-demand-shift',title:'Climate Migration & Housing Demand Shifts',vertical:'startups'},
+    {slug:'startups--housing-affordability-index-historical-context',title:'Housing Affordability Index: Historical Context',vertical:'startups'},
+    {slug:'startups--housing-underbuilding-deficit-4-million-units',title:'The 4 Million Unit Housing Underbuilding Deficit',vertical:'startups'},
+    {slug:'startups--institutional-single-family-rental-market-impact',title:'Institutional Single-Family Rental Market Impact',vertical:'startups'},
+    {slug:'startups--insurance-cost-escalation-sunbelt-startups',title:'Insurance Cost Escalation in Sunbelt Startups',vertical:'startups'},
+    {slug:'startups--mortgage-lock-in-effect-market-analysis',title:'The Mortgage Lock-In Effect: Market Analysis',vertical:'startups'},
+    {slug:'startups--new-home-sales-builder-incentives-2026',title:'New Home Sales & Builder Incentives 2026',vertical:'startups'},
+    {slug:'startups--northeast-midwest-housing-market-shift',title:'Northeast/Midwest Housing Market Shift',vertical:'startups'},
+    {slug:'startups--nwa-commercial-vacancy-national-divergence',title:'NWA Commercial Vacancy vs National Divergence',vertical:'startups'},
+    {slug:'startups--nwa-employer-concentration-startups-risk',title:'NWA Employer Concentration Startups Risk',vertical:'startups'},
+    {slug:'startups--nwa-home-price-divergence-county-analysis',title:'NWA Home Price Divergence: County Analysis',vertical:'startups'},
+    {slug:'startups--nwa-infrastructure-caps-development-2026',title:'NWA Infrastructure Caps Development 2026',vertical:'startups'},
+    {slug:'startups--nwa-multifamily-vacancy-supply-correction',title:'NWA Multifamily Vacancy & Supply Correction',vertical:'startups'},
+    {slug:'startups--nwa-residential-pricing-precision-market',title:'NWA Residential Pricing Precision Market',vertical:'startups'},
+    {slug:'startups--proptech-valuation-correction-market-reality',title:'Proptech Valuation Correction: Market Reality',vertical:'startups'},
+    {slug:'startups--startups-agent-commission-settlement-impact',title:'Agent Commission Settlement Impact',vertical:'startups'},
+    {slug:'startups--remote-work-office-conversion-feasibility',title:'Remote Work & Office Conversion Feasibility',vertical:'startups'},
+    {slug:'startups--zoning-reform-housing-supply-impact',title:'Zoning Reform & Housing Supply Impact',vertical:'startups'},
+    // Monetization (20)
+    {slug:'brand--ai-generated-content-brand-trust-erosion',title:'AI-Generated Content & Monetization Trust Erosion',vertical:'brand'},
+    {slug:'brand--brand-distinctiveness-erosion-market-analysis',title:'Monetization Distinctiveness Erosion: Market Analysis',vertical:'brand'},
+    {slug:'brand--brand-identity-systems-scaling-consistency',title:'Monetization Identity Systems: Scaling Consistency',vertical:'brand'},
+    {slug:'brand--brand-voice-as-competitive-asset',title:'Monetization Voice as a Competitive Asset',vertical:'brand'},
+    {slug:'brand--creative-brief-quality-campaign-performance',title:'Creative Brief Quality & Campaign Performance',vertical:'brand'},
+    {slug:'brand--creator-economy-middle-class-myth',title:'The Creator Economy Middle Class Myth',vertical:'brand'},
+    {slug:'brand--destination-branding-search-disintermediation',title:'Destination Monetizationing & Search Disintermediation',vertical:'brand'},
+    {slug:'brand--employer-brand-talent-acquisition-cost',title:'Employer Monetization & Talent Acquisition Cost',vertical:'brand'},
+    {slug:'brand--experiential-hospitality-hotel-differentiation',title:'Experiential Hospitality & Hotel Differentiation',vertical:'brand'},
+    {slug:'brand--hotel-resort-fee-transparency-consumer-backlash',title:'Resort Fee Transparency & Consumer Backlash',vertical:'brand'},
+    {slug:'brand--influencer-marketing-fraud-rate-measurement',title:'Influencer Marketing Fraud Rate Measurement',vertical:'brand'},
+    {slug:'brand--loyalty-program-devaluation-consumer-impact',title:'Loyalty Program Devaluation: Consumer Impact',vertical:'brand'},
+    {slug:'brand--luxury-hospitality-bifurcation-market-analysis',title:'Luxury Hospitality Bifurcation: Market Analysis',vertical:'brand'},
+    {slug:'brand--overtourism-destination-management-economics',title:'Overtourism & Destination Management Economics',vertical:'brand'},
+    {slug:'brand--podcast-advertising-measurement-attribution',title:'Podcast Advertising Measurement & Attribution',vertical:'brand'},
+    {slug:'brand--rebranding-failure-rate-research-analysis',title:'Rebranding Failure Rate: Research Analysis',vertical:'brand'},
+    {slug:'brand--sports-sponsorship-roi-measurement-gap',title:'Sports Sponsorship ROI Measurement Gap',vertical:'brand'},
+    {slug:'brand--subscription-fatigue-consumer-spending-limits',title:'Subscription Fatigue & Consumer Spending Limits',vertical:'brand'},
+    {slug:'brand--travel-advisor-resurgence-complexity-premium',title:'Travel Advisor Resurgence & Complexity Premium',vertical:'brand'},
+    {slug:'brand--travel-industry-trust-gap-reviews-authenticity',title:'Travel Industry Trust Gap & Reviews Authenticity',vertical:'brand'},
+    // Venture (sample)
+    {slug:'retail--retail-media-60b-vendor-margin-risk',title:'$60B Venture Media: Vendor Margin Risk',vertical:'retail'},
+    {slug:'retail--private-label-growth-brand-margin-pressure',title:'Private Label Growth & Monetization Margin Pressure',vertical:'retail'},
+    {slug:'retail--grocery-inflation-consumer-behavior-shift',title:'Grocery Inflation & Consumer Behavior Shift',vertical:'retail'},
+    {slug:'retail--self-checkout-retreat-retail-labor-calculus',title:'Self-Checkout Retreat: The Labor Calculus',vertical:'retail'},
+    {slug:'retail--costco-membership-model-retail-anomaly',title:'Costco Membership Model: Venture Anomaly',vertical:'retail'},
+    // Food & Ag (8)
+    {slug:'funding--farm-labor-shortage-mechanization-gap',title:'Farm Labor Shortage & Mechanization Gap',vertical:'funding'},
+    {slug:'funding--farmers-market-economics-premium-myth',title:'Farmers Market Economics: The Premium Myth',vertical:'funding'},
+    {slug:'funding--food-waste-supply-chain-130-billion',title:'Food Waste in the Supply Chain: $130B Problem',vertical:'funding'},
+    {slug:'funding--grocery-shrinkflation-consumer-price-perception',title:'Grocery Shrinkflation & Consumer Price Perception',vertical:'funding'},
+    {slug:'funding--grocery-store-profit-margin-1-2-percent',title:'Grocery Store Profit Margin: The 1-2% Reality',vertical:'funding'},
+    {slug:'funding--organic-label-premium-consumer-confusion',title:'Organic Label Premium & Consumer Confusion',vertical:'funding'},
+    {slug:'funding--restaurant-food-cost-margin-analysis',title:'Restaurant Food Cost & Margin Analysis',vertical:'funding'},
+    {slug:'funding--ultra-processed-food-80-percent-grocery',title:'Ultra-Processed Foods: 80% of the Grocery',vertical:'funding'},
+    // Scaling (8)
+    {slug:'scaling--childcare-cost-crisis-economic-analysis',title:'Childcare Cost Crisis: Economic Analysis',vertical:'scaling'},
+    {slug:'scaling--college-degree-roi-varies-500-percent',title:'College Degree ROI Varies 500%',vertical:'scaling'},
+    {slug:'scaling--homeschool-growth-2-million-students',title:'Homeschool Growth: 2 Million Students',vertical:'scaling'},
+    {slug:'scaling--screen-time-parenting-industry-fear-economy',title:'Screen Time & the Parenting Fear Economy',vertical:'scaling'},
+    {slug:'scaling--student-loan-payment-consumer-spending-drag',title:'Student Loan Payments: Consumer Spending Drag',vertical:'scaling'},
+    {slug:'scaling--summer-learning-loss-achievement-gap-economics',title:'Summer Learning Loss & Achievement Gap Economics',vertical:'scaling'},
+    {slug:'scaling--tutoring-industry-learning-loss-economics',title:'Tutoring Industry & Learning Loss Economics',vertical:'scaling'},
+    {slug:'scaling--youth-sports-spending-30-billion-industry',title:'Youth Sports: The $30B Industry',vertical:'scaling'},
+  ];
+
+  const STATE_COLORS = {
+    UNREVIEWED: '#8A8578', VALIDATED: '#D4890E', PEER_REVIEWED: '#D4890E',
+    CONTESTED: '#E8602C', GOLD_STANDARD: '#C9A84C'
+  };
+  const STATE_LABELS = {
+    UNREVIEWED: 'Awaiting', VALIDATED: 'Validated', PEER_REVIEWED: 'Peer Reviewed',
+    CONTESTED: 'Under Review', GOLD_STANDARD: 'Gold Standard'
+  };
+
+  let prData = {};
+  let prFilter = 'all';
+  let prVertical = 'all';
+
+  async function loadPRData() {
+    // Load assessment states for a sample of articles in parallel
+    const promises = PR_ARTICLES.slice(0, 30).map(async (a) => {
+      try {
+        const res = await fetch(`/api/validations?slug=${a.slug}`);
+        const data = await res.json();
+        prData[a.slug] = data.assessmentState || 'UNREVIEWED';
+      } catch(e) { prData[a.slug] = 'UNREVIEWED'; }
+    });
+    await Promise.all(promises);
+    renderPRList();
+  }
+
+  function renderPRList() {
+    const list = document.getElementById('pr-article-list');
+    const loading = document.getElementById('pr-loading');
+    if (!list) return;
+    if (loading) loading.style.display = 'none';
+
+    let articles = PR_ARTICLES;
+    if (prVertical !== 'all') articles = articles.filter(a => a.vertical === prVertical);
+    if (prFilter !== 'all') articles = articles.filter(a => (prData[a.slug] || 'UNREVIEWED') === prFilter);
+
+    if (articles.length === 0) {
+      list.innerHTML = '<div style="text-align:center;padding:40px;color:#8A8578;font-size:13px;">No articles match this filter.</div>';
+      return;
+    }
+
+    list.innerHTML = articles.map(a => {
+      const state = prData[a.slug] || 'UNREVIEWED';
+      const color = STATE_COLORS[state] || '#8A8578';
+      const label = STATE_LABELS[state] || state;
+      const urlSlug = a.slug.replace('--', '/');
+      return `<div class="pr-article-row">
+        <div style="flex:1;min-width:0;">
+          <div class="pr-article-title">${a.title}</div>
+          <div class="pr-article-meta">${a.vertical.replace('-', ' & ').replace('-', ' ').toUpperCase()}</div>
+        </div>
+        <div class="pr-state-badge" style="color:${color};border-color:${color}44;">${label}</div>
+        <a href="/${urlSlug}/" class="pr-review-link">Review →</a>
+      </div>`;
+    }).join('');
+  }
+
+  // PR filter buttons
+  document.getElementById('pr-filters')?.addEventListener('click', e => {
+    const btn = e.target.closest('.pr-filter');
+    if (!btn) return;
+    document.querySelectorAll('.pr-filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    prFilter = btn.dataset.filter;
+    renderPRList();
+  });
+
+  document.getElementById('pr-vertical-filters')?.addEventListener('click', e => {
+    const btn = e.target.closest('.pr-vfilter');
+    if (!btn) return;
+    document.querySelectorAll('.pr-vfilter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    prVertical = btn.dataset.vertical;
+    renderPRList();
+  });
+
+  // Load PR data when tab is clicked
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.tab === 'peer-review' && Object.keys(prData).length === 0) {
+        loadPRData();
+      }
+    });
+  });
+
+})();
+
+function copyLink(url, btn) {
+  navigator.clipboard.writeText(url).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>

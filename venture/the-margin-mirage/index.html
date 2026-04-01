@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Margin Mirage | THRIVE by IN-KluSo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF6EE;
+  --black: #111111;
+  --orange: #E8602C;
+  --orange-logo: #f27d23;
+  --thrive-amber: #D4890E;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --border-light: rgba(0,0,0,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--cream); color: var(--text); font-family: 'Lora', serif; line-height: 1.7; }
+
+/* NAV */
+.site-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border-light);
+  padding: 14px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.ink-logo { height: 22px; width: auto; }
+
+/* ARTICLE */
+.article-section { border-top: 1px solid var(--border-light); }
+.division-stripe {
+  padding: 10px 40px; display: flex; align-items: center; gap: 12px; color: #fff;
+}
+.stripe-text {
+  font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.stripe-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); }
+.stripe-sep { color: rgba(255,255,255,0.4); }
+
+.article-header { padding: 60px 40px 36px; max-width: 820px; }
+.sci-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 4px; color: #fff; margin-bottom: 18px;
+}
+.article-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.1; color: var(--black); margin-bottom: 12px;
+}
+.article-subtitle {
+  font-family: 'Lora', serif; font-size: 16px; font-style: italic;
+  color: var(--text-secondary); margin-bottom: 18px; line-height: 1.6;
+}
+.author-line { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.author-meta {
+  font-family: 'Inter', sans-serif; font-size: 12px; color: var(--text-secondary);
+}
+.author-meta strong { color: var(--text); font-weight: 600; }
+
+.article-body { padding: 0 40px 56px; max-width: 820px; }
+.article-body p { font-size: 15px; line-height: 1.65; margin-bottom: 14px; }
+.article-body h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 23px; margin: 34px 0 14px; color: var(--black);
+}
+
+.evidence-block {
+  border-left: 3px solid; padding: 18px 22px; margin: 26px 0; background: rgba(0,0,0,0.02);
+}
+.ev-label {
+  font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;
+}
+.ev-text { font-family: 'Lora', serif; font-size: 14px; line-height: 1.7; }
+.ev-source {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  color: var(--text-secondary); margin-top: 8px;
+}
+
+.pull-stat { text-align: center; padding: 36px 20px; margin: 28px 0; }
+.stat-number { font-family: 'JetBrains Mono', monospace; font-size: 46px; font-weight: 700; line-height: 1; }
+.stat-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-top: 8px; }
+
+.signal-disclosure {
+  padding: 18px 40px; background: rgba(0,0,0,0.02);
+  border-top: 1px solid var(--border-light);
+  font-family: 'Inter', sans-serif; font-size: 11px; color: var(--text-secondary);
+  max-width: 820px;
+}
+
+/* THRIVE-SPECIFIC */
+.thrive-body .thrive-data-line {
+  font-family: 'JetBrains Mono', monospace; font-size: 13px;
+  padding: 12px 16px; background: rgba(212,137,14,0.06);
+  border-left: 2px solid var(--thrive-amber); margin: 18px 0;
+  line-height: 1.6;
+}
+.thrive-body .thrive-capsule { display: flex; gap: 1px; margin: 24px 0; }
+.thrive-body .thrive-capsule-item { flex: 1; padding: 16px; background: rgba(212,137,14,0.04); text-align: center; }
+.thrive-body .thrive-capsule-item .tc-num { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--thrive-amber); }
+.thrive-body .thrive-capsule-item .tc-label { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 4px; }
+
+/* FOOTER */
+.site-footer {
+  background: var(--black); padding: 44px 40px;
+  color: rgba(250,246,238,0.45);
+}
+.f-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.ink-logo-footer { height: 16px; width: auto; }
+.eco-label-footer {
+  font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--thrive-amber);
+}
+.site-footer p { font-family: 'Inter', sans-serif; font-size: 11px; line-height: 1.8; }
+
+@media (max-width: 768px) {
+  .site-nav { padding: 12px 16px; }
+  .article-header, .article-body, .signal-disclosure { padding-left: 20px; padding-right: 20px; }
+  .division-stripe { padding: 10px 20px; }
+  .site-footer { padding: 36px 20px; }
+  .thrive-body .thrive-capsule { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <a href="/" class="nav-logo">
+    <svg class="ink-logo" viewBox="50 25 510 115" xmlns="http://www.w3.org/2000/svg">
+      <polygon fill="#010101" points="95.1 37.2 79.8 126.6 58.2 126.6 73.5 37.2"/>
+      <polygon fill="#010101" points="191.3 37.2 175.2 130.8 124.8 76.4 115.9 126.6 95.5 126.6 111.5 33 161.8 87.4 170.8 37.2"/>
+      <polygon fill="#010101" points="201.2 73.5 232.8 73.5 229.3 93.3 197.8 93.3"/>
+      <path fill="#010101" d="M256.6,29l-18.3,105.8h-26l18.1-105.8h26.1ZM320.9,29l-50.9,50,34.1,55.8h-29.5l-34.3-56.1,50.2-49.7h30.4Z"/>
+      <path fill="#010101" d="M350.5,113.7c.2,1.9.8,3.4,1.9,4.6,1.1,1.2,2.7,1.8,5.1,1.8s4.5-.5,6.5-1.4c2-1,3.7-2.3,5.1-4.2,1.4-1.8,2.2-4,2.6-6.5l7.6-42.8h22.5l-11.9,69.5h-22.7l1.5-9.8c-2.4,3.4-5.4,6.2-8.9,8.3-3.5,2.1-7.7,3.2-12.5,3.2s-9.9-1.2-13.2-3.5c-3.3-2.3-5.5-5.5-6.6-9.4-1.2-4-1.4-8.5-.7-13.7l7.7-44.6h23.7l-7.6,42.3c-.2,2.2-.2,4.3,0,6.1"/>
+      <path fill="#010101" d="M414.1,107.2c2.1,2.8,4.5,5,7.3,6.6,2.8,1.6,6,2.4,9.7,2.3,2.6,0,5-.5,7.3-1.5,2.2-1,4-2.4,5.3-4.2,1.3-1.8,2.1-3.8,2.4-6,.3-2.5-.3-4.6-1.7-6.3-1.4-1.7-3.5-3.2-6.3-4.5-2.8-1.3-6-2.8-9.7-4.4-2.7-1.2-5.5-2.7-8.3-4.5-2.8-1.8-5.4-4-7.9-6.6-2.4-2.6-4.3-5.6-5.7-8.9-1.4-3.3-1.8-7.3-1.4-11.8.6-6.2,2.8-11.7,6.5-16.2,3.7-4.6,8.6-8.1,14.5-10.7,5.9-2.5,12.3-3.8,19.2-3.8s11.8,1.1,16.5,3.2c4.6,2.1,8.5,5,11.7,8.5,3.2,3.6,5.6,7.4,7.2,11.6l-20.1,10.4c-1.1-2.2-2.5-4.3-4.1-6.2-1.6-1.9-3.5-3.4-5.7-4.5-2.2-1.1-4.7-1.6-7.6-1.6s-4.5.4-6.3,1.1c-1.8.7-3.2,1.7-4.3,3.1-1.1,1.4-1.8,2.9-2,4.8-.3,1.9.1,3.6,1.2,5.1,1.1,1.5,2.6,2.8,4.5,4,1.9,1.2,4.1,2.2,6.6,3.2,2.5,1,5,2,7.4,2.9,3.4,1.4,6.5,3.1,9.4,5,2.8,1.9,5.2,4.2,7.3,6.7s3.6,5.5,4.6,8.8c1.1,3.3,1.4,7,1.1,11-.6,5.4-2.2,10.2-4.7,14.4-2.5,4.1-5.8,7.7-9.8,10.7-4,3-8.5,5.3-13.4,6.9-4.9,1.6-10,2.4-15.3,2.4s-12.2-1.2-17.6-3.7c-5.4-2.5-10-5.8-13.8-9.9-3.8-4.1-6.6-8.9-8.5-14.4l18.9-12.5c1.6,3.6,3.4,6.8,5.5,9.6"/>
+      <path fill="#010101" d="M483.5,81.1c4.1-5.4,9.3-9.7,15.6-12.8,6.3-3.1,13.1-4.7,20.5-4.7s13.5,1.6,18.9,4.9c5.3,3.3,9.4,7.6,12.2,13,2.8,5.4,3.7,11.6,2.8,18.5-1,7.1-3.6,13.3-7.7,18.7-4.1,5.4-9.3,9.7-15.6,12.8-6.2,3.1-13.1,4.7-20.5,4.7s-13.4-1.6-18.8-4.8c-5.4-3.2-9.5-7.5-12.2-12.9-2.8-5.4-3.7-11.7-2.8-18.7,1-7,3.6-13.3,7.7-18.7M499.6,108.4c.9,2.7,2.3,4.8,4.2,6.4,2,1.6,4.5,2.4,7.5,2.4,3.1.1,6-.6,8.7-2.2,2.7-1.6,4.9-3.7,6.7-6.3,1.8-2.7,3-5.7,3.5-9,.4-2.8.2-5.5-.7-8.2-.9-2.6-2.2-4.8-4.2-6.4-1.9-1.7-4.4-2.5-7.4-2.6-3.1,0-6,.8-8.8,2.4-2.7,1.6-5,3.7-6.7,6.3-1.8,2.6-2.9,5.5-3.6,8.8-.4,2.9-.2,5.7.7,8.4"/>
+      <polygon fill="#f27d23" points="306.7 134.8 385 28.8 353.7 28.9 274.4 134.8"/>
+    </svg>
+    <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--thrive-amber);">THRIVE</span>
+  </a>
+</nav>
+
+<!-- ARTICLE -->
+<section class="article-section">
+  <div class="division-stripe" style="background:var(--thrive-amber);">
+    <span class="stripe-dot"></span>
+    <span class="stripe-text">THRIVE SIGNAL</span>
+    <span class="stripe-sep">&middot;</span>
+    <span class="stripe-text">Venture &middot; Monetization &middot; Scaling</span>
+  </div>
+  <div class="article-header">
+    <div class="sci-badge" style="background:var(--thrive-amber);">SCI 8.2 &middot; TH-002</div>
+    <h1>The Margin Mirage</h1>
+    <p class="article-subtitle">Revenue is the number everyone celebrates. Gross margin is the number that determines survival. In 2026, the fastest-growing companies in AI are also the most structurally unprofitable &mdash; and the market hasn't decided whether that's vision or delusion.</p>
+    <div class="author-line">
+      <div class="author-avatar" style="background:var(--thrive-amber);">
+        <svg width="22" height="22" viewBox="0 0 179.4 164.7" xmlns="http://www.w3.org/2000/svg">
+          <polygon fill="#FAF6EE" points="68.5 131.1 140.6 33.6 111.8 33.7 38.9 131.1"/>
+          <polygon fill="#FAF6EE" opacity=".3" points="40.3 101.5 160.1 83.5 139.8 63.2 19.3 80.5"/>
+          <polygon fill="#FAF6EE" opacity=".5" points="41 61.2 138.5 133.2 138.4 104.5 41 31.5"/>
+          <polygon fill="#FAF6EE" opacity=".2" points="70.6 32.9 88.6 152.8 108.9 132.4 91.6 11.9"/>
+        </svg>
+      </div>
+      <div class="author-meta"><strong>IN&middot;K /Thrive Research</strong><br>March 31, 2026 &middot; thrive.in-kluso.com</div>
+    </div>
+  </div>
+  <div class="article-body thrive-body">
+    <p>$14.3 billion. That is the combined annualized revenue of the ten largest AI-native startups as of Q1 2026. Impressive by any standard. The number gets quoted in pitch decks, earnings calls, and conference keynotes as evidence that the AI economy has arrived.</p>
+
+    <p>Now the number nobody quotes: $0.62. That is the average cost to generate one dollar of that revenue. Before salaries. Before rent. Before the next fundraise.</p>
+
+    <div class="thrive-data-line">
+      Median gross margin, top 10 AI-native startups (Q1 2026): 38%<br>
+      Median gross margin, top 10 SaaS companies at same stage (2018): 71%<br>
+      Gross margin compression: –33 percentage points
+    </div>
+
+    <p>The SaaS generation built on software economics. Ship once, sell infinitely. Marginal cost of the next customer approached zero. The AI generation builds on inference economics. Every API call costs money. Every query burns compute. Every customer is a recurring expense, not just a recurring revenue line.</p>
+
+    <p>Revenue scales. Costs scale with it. The margin stays flat &mdash; or compresses.</p>
+
+    <h3>The Inference Tax</h3>
+
+    <p>Break down the cost structure of a typical AI-native B2B startup generating $50M ARR in 2026. The architecture is revealing.</p>
+
+    <div class="thrive-capsule">
+      <div class="thrive-capsule-item">
+        <div class="tc-num">$0.23</div>
+        <div class="tc-label">LLM Inference</div>
+      </div>
+      <div class="thrive-capsule-item">
+        <div class="tc-num">$0.14</div>
+        <div class="tc-label">Cloud Compute</div>
+      </div>
+      <div class="thrive-capsule-item">
+        <div class="tc-num">$0.09</div>
+        <div class="tc-label">Data / RAG Pipeline</div>
+      </div>
+      <div class="thrive-capsule-item">
+        <div class="tc-num">$0.08</div>
+        <div class="tc-label">Fine-tuning &amp; Eval</div>
+      </div>
+      <div class="thrive-capsule-item">
+        <div class="tc-num">$0.08</div>
+        <div class="tc-label">Payments &amp; Infra</div>
+      </div>
+    </div>
+
+    <p>Total variable cost: $0.62 per dollar of revenue. The largest line item &mdash; LLM inference at 23 cents &mdash; is controlled by three companies: OpenAI, Anthropic, and Google. The startup sets the price of its product. The model provider sets the cost of delivering it. When the model provider raises inference pricing, the startup's margin compresses without a single internal decision being made.</p>
+
+    <p>This is not a cost structure. It is a dependency structure.</p>
+
+    <div class="evidence-block" style="border-color:var(--thrive-amber);">
+      <div class="ev-label" style="color:var(--thrive-amber);">EVIDENCE</div>
+      <div class="ev-text">Altimeter Capital's Q1 2026 analysis of 47 AI-native startups at Series B or later: median gross margins declined from 52% at Series A to 38% at current stage. In traditional SaaS, the trajectory is reversed &mdash; margins expand with scale. AI-native companies are the first generation of venture-backed startups where growth actively degrades unit economics.</div>
+      <div class="ev-source">Altimeter Capital AI Cohort Analysis Q1 2026 &middot; Battery Ventures Cloud Index</div>
+    </div>
+
+    <h3>The Valuation Disconnect</h3>
+
+    <p>And yet. These companies raise at 40&ndash;60x revenue multiples. The logic: inference costs will decline. Model efficiency will improve. Custom models will replace API dependency. Margins will normalize.</p>
+
+    <p>Maybe. The counter-evidence is sobering.</p>
+
+    <div class="thrive-data-line">
+      GPT-4 inference cost decline since launch: –74% (March 2023 &ndash; March 2026)<br>
+      Average AI startup usage growth over same period: +340%<br>
+      Net compute spend per startup: +112% despite price drops
+    </div>
+
+    <p>Costs per unit decline. Usage per customer expands faster. The efficiency gains are real and completely absorbed by demand elasticity. Cheaper inference doesn't produce better margins. It produces more inference.</p>
+
+    <p>This is Jevons' paradox applied to AI compute. The more efficient the resource becomes, the more aggressively it gets consumed. The startup that budgeted for 10,000 API calls per customer per month now sees 43,000 &mdash; because the product team built features that leveraged the cheaper calls. The margin never arrives.</p>
+
+    <h3>Two Models Diverge</h3>
+
+    <p>Not every AI company is trapped. The bifurcation is between those selling AI as a feature and those selling AI as the product.</p>
+
+    <div class="thrive-data-line">
+      AI-as-feature companies (AI enhances existing product): median gross margin 64%<br>
+      AI-as-product companies (AI is the core deliverable): median gross margin 31%<br>
+      Venture preference: 73% of 2025 mega-rounds went to AI-as-product
+    </div>
+
+    <p>The companies with sustainable economics are the ones where AI is a layer, not the offering. A CRM that uses AI for lead scoring. An accounting platform that uses AI for anomaly detection. The AI cost is a fraction of a product that charges on value delivered, not compute consumed.</p>
+
+    <p>The companies with unsustainable economics are the ones where the customer is buying AI outputs directly. Code generation. Content creation. Research synthesis. Every unit of value delivered requires a corresponding unit of compute. There is no leverage. There is no zero-marginal-cost second customer.</p>
+
+    <div class="evidence-block" style="border-color:var(--thrive-amber);">
+      <div class="ev-label" style="color:var(--thrive-amber);">EVIDENCE &middot; CAPITAL MARKETS</div>
+      <div class="ev-text">Of the 12 AI companies that filed S-1s or pursued direct listings between January 2025 and March 2026, only three showed improving gross margins quarter over quarter. The remaining nine showed flat or declining margins despite revenue growth exceeding 100% YoY. Public market reception: the three margin-improvers traded at average 28x forward revenue. The nine margin-decliners: 11x. The market sees the mirage.</div>
+      <div class="ev-source">Renaissance Capital IPO Intelligence &middot; S-1 Filings &middot; Morgan Stanley AI Equity Research Q1 2026</div>
+    </div>
+
+    <h3>The Reckoning Window</h3>
+
+    <p>Venture capital is patient until it isn't. The current AI funding cycle has deployed $214 billion globally since 2023. The implicit bet: margins will normalize before the money runs out. The implicit timeline: 18&ndash;24 months.</p>
+
+    <p>If inference costs don't decline faster than usage expands &mdash; and three years of data suggest they won't &mdash; then a significant number of AI-native companies will face a structural choice: raise again at dilutive terms, cut features that drive engagement but destroy margins, or merge with an infrastructure provider that can absorb the compute cost.</p>
+
+    <p>Option three is already happening. Quietly. Seven AI startups with $100M+ ARR have been acquired by cloud providers since September 2025. Not for their revenue. For their customer relationships. The cloud provider converts the startup's customer base into direct compute consumption &mdash; removing the middleman, keeping the margin.</p>
+
+    <p>The money never disappears. It changes direction. Right now, it flows from venture funds through AI startups into the pockets of three cloud providers. The startups are the conduit, not the destination. Revenue is the mirage. Margin is the map.</p>
+
+    <div class="pull-stat">
+      <div class="stat-number" style="color:var(--thrive-amber);">$0.62</div>
+      <div class="stat-label">Average cost to generate $1.00 of revenue at AI-native startups, Q1 2026</div>
+    </div>
+  </div>
+  <div class="signal-disclosure">
+    This is a Thrive signal &middot; IN&middot;K /Thrive Research &middot; SCI 8.2 &middot; Analytical synthesis of venture capital deployment and AI unit economics data.
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="f-brand">
+    <svg class="ink-logo-footer" style="height:16px;width:auto;" viewBox="50 25 510 115" xmlns="http://www.w3.org/2000/svg">
+      <polygon fill="#FAF6EE" points="95.1 37.2 79.8 126.6 58.2 126.6 73.5 37.2"/>
+      <polygon fill="#FAF6EE" points="191.3 37.2 175.2 130.8 124.8 76.4 115.9 126.6 95.5 126.6 111.5 33 161.8 87.4 170.8 37.2"/>
+      <polygon fill="#FAF6EE" points="201.2 73.5 232.8 73.5 229.3 93.3 197.8 93.3"/>
+      <path fill="#FAF6EE" d="M256.6,29l-18.3,105.8h-26l18.1-105.8h26.1ZM320.9,29l-50.9,50,34.1,55.8h-29.5l-34.3-56.1,50.2-49.7h30.4Z"/>
+      <path fill="#FAF6EE" d="M350.5,113.7c.2,1.9.8,3.4,1.9,4.6,1.1,1.2,2.7,1.8,5.1,1.8s4.5-.5,6.5-1.4c2-1,3.7-2.3,5.1-4.2,1.4-1.8,2.2-4,2.6-6.5l7.6-42.8h22.5l-11.9,69.5h-22.7l1.5-9.8c-2.4,3.4-5.4,6.2-8.9,8.3-3.5,2.1-7.7,3.2-12.5,3.2s-9.9-1.2-13.2-3.5c-3.3-2.3-5.5-5.5-6.6-9.4-1.2-4-1.4-8.5-.7-13.7l7.7-44.6h23.7l-7.6,42.3c-.2,2.2-.2,4.3,0,6.1"/>
+      <path fill="#FAF6EE" d="M414.1,107.2c2.1,2.8,4.5,5,7.3,6.6,2.8,1.6,6,2.4,9.7,2.3,2.6,0,5-.5,7.3-1.5,2.2-1,4-2.4,5.3-4.2,1.3-1.8,2.1-3.8,2.4-6,.3-2.5-.3-4.6-1.7-6.3-1.4-1.7-3.5-3.2-6.3-4.5-2.8-1.3-6-2.8-9.7-4.4-2.7-1.2-5.5-2.7-8.3-4.5-2.8-1.8-5.4-4-7.9-6.6-2.4-2.6-4.3-5.6-5.7-8.9-1.4-3.3-1.8-7.3-1.4-11.8.6-6.2,2.8-11.7,6.5-16.2,3.7-4.6,8.6-8.1,14.5-10.7,5.9-2.5,12.3-3.8,19.2-3.8s11.8,1.1,16.5,3.2c4.6,2.1,8.5,5,11.7,8.5,3.2,3.6,5.6,7.4,7.2,11.6l-20.1,10.4c-1.1-2.2-2.5-4.3-4.1-6.2-1.6-1.9-3.5-3.4-5.7-4.5-2.2-1.1-4.7-1.6-7.6-1.6s-4.5.4-6.3,1.1c-1.8.7-3.2,1.7-4.3,3.1-1.1,1.4-1.8,2.9-2,4.8-.3,1.9.1,3.6,1.2,5.1,1.1,1.5,2.6,2.8,4.5,4,1.9,1.2,4.1,2.2,6.6,3.2,2.5,1,5,2,7.4,2.9,3.4,1.4,6.5,3.1,9.4,5,2.8,1.9,5.2,4.2,7.3,6.7s3.6,5.5,4.6,8.8c1.1,3.3,1.4,7,1.1,11-.6,5.4-2.2,10.2-4.7,14.4-2.5,4.1-5.8,7.7-9.8,10.7-4,3-8.5,5.3-13.4,6.9-4.9,1.6-10,2.4-15.3,2.4s-12.2-1.2-17.6-3.7c-5.4-2.5-10-5.8-13.8-9.9-3.8-4.1-6.6-8.9-8.5-14.4l18.9-12.5c1.6,3.6,3.4,6.8,5.5,9.6"/>
+      <path fill="#FAF6EE" d="M483.5,81.1c4.1-5.4,9.3-9.7,15.6-12.8,6.3-3.1,13.1-4.7,20.5-4.7s13.5,1.6,18.9,4.9c5.3,3.3,9.4,7.6,12.2,13,2.8,5.4,3.7,11.6,2.8,18.5-1,7.1-3.6,13.3-7.7,18.7-4.1,5.4-9.3,9.7-15.6,12.8-6.2,3.1-13.1,4.7-20.5,4.7s-13.4-1.6-18.8-4.8c-5.4-3.2-9.5-7.5-12.2-12.9-2.8-5.4-3.7-11.7-2.8-18.7,1-7,3.6-13.3,7.7-18.7M499.6,108.4c.9,2.7,2.3,4.8,4.2,6.4,2,1.6,4.5,2.4,7.5,2.4,3.1.1,6-.6,8.7-2.2,2.7-1.6,4.9-3.7,6.7-6.3,1.8-2.7,3-5.7,3.5-9,.4-2.8.2-5.5-.7-8.2-.9-2.6-2.2-4.8-4.2-6.4-1.9-1.7-4.4-2.5-7.4-2.6-3.1,0-6,.8-8.8,2.4-2.7,1.6-5,3.7-6.7,6.3-1.8,2.6-2.9,5.5-3.6,8.8-.4,2.9-.2,5.7.7,8.4"/>
+      <polygon fill="#f27d23" points="306.7 134.8 385 28.8 353.7 28.9 274.4 134.8"/>
+    </svg>
+    <span class="eco-label-footer">THRIVE</span>
+  </div>
+  <p>IN-KluSo &middot; Signal Intelligence &middot; INKLUSO, Inc.</p>
+  <p>&copy; 2026 INKLUSO, Inc. / XTATIK LLC. All rights reserved.</p>
+</footer>
+
+<script src="/assets/review-mode.js?v=1"></script>
+</body>
+</html>
